@@ -124,9 +124,14 @@ router.post(
     user.lockUntil = undefined;
     user.lastLoginAt = new Date();
     await user.save();
-    res.cookie("mmc_token", sign(user), cookieOpts);
+    const token = sign(user);
+    res.cookie("mmc_token", token, cookieOpts);
     await audit(req, { action: "auth.login", module: "users", user });
-    ok(res, { user, permissions: permissionsFor(user.role) }, "Logged in");
+    ok(
+      res,
+      { user, permissions: permissionsFor(user.role), token },
+      "Logged in",
+    );
   }),
 );
 
@@ -153,9 +158,10 @@ router.post(
     user.password = req.body.password;
     user.tokenVersion += 1; // logs out all other sessions
     await user.save();
-    res.cookie("mmc_token", sign(user), cookieOpts);
+    const token = sign(user);
+    res.cookie("mmc_token", token, cookieOpts);
     await audit(req, { action: "auth.change_password", module: "users" });
-    ok(res, null, "Password changed");
+    ok(res, { token }, "Password changed");
   }),
 );
 
@@ -206,20 +212,4 @@ router.post(
       .update(req.body.token)
       .digest("hex");
     const user = await User.findOne({
-      resetTokenHash: hash,
-      resetExpires: { $gt: new Date() },
-    }).select("+resetTokenHash +resetExpires");
-    if (!user) throw new HttpError(400, "Reset link is invalid or expired");
-    user.password = req.body.password;
-    user.tokenVersion += 1;
-    user.resetTokenHash = undefined;
-    user.resetExpires = undefined;
-    user.failedLogins = 0;
-    user.lockUntil = undefined;
-    await user.save();
-    await audit(req, { action: "auth.reset_password", module: "users", user });
-    ok(res, null, "Password updated. You can log in now.");
-  }),
-);
-
-export default router;
+      reset
