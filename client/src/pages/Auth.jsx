@@ -266,13 +266,22 @@ export default function Auth() {
               </Field>
             )}
 
-            {/* Compact Square reCAPTCHA */}
-            <div className="flex justify-center pt-1">
-              <ReCAPTCHA
-                sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
-                size="compact"
-                onChange={(val) => setCaptchaOk(!!val)}
-              />
+            {/* Compact Scaled reCAPTCHA */}
+            <div
+              className="flex items-center justify-center pt-1"
+              style={{ height: "62px" }}
+            >
+              <div
+                style={{
+                  transform: "scale(0.76)",
+                  transformOrigin: "center center",
+                }}
+              >
+                <ReCAPTCHA
+                  sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
+                  onChange={(val) => setCaptchaOk(!!val)}
+                />
+              </div>
             </div>
 
             {msg && (
