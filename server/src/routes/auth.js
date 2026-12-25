@@ -19,7 +19,13 @@ const password = z.string().min(10, 'Password must be at least 10 characters').m
   .regex(/\d/, 'Password needs a number').regex(/[^A-Za-z0-9]/, 'Password needs a symbol');
 const email = z.string().trim().toLowerCase().email('Enter a valid email').max(120);
 
-const cookieOpts = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', maxAge: 8 * 3600 * 1000, path: '/' };
+const cookieOpts = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  maxAge: 8 * 3600 * 1000,
+  path: '/'
+};
 const sign = (u) => jwt.sign({ id: u._id, tv: u.tokenVersion }, process.env.JWT_SECRET, { expiresIn: '8h', algorithm: 'HS256' });
 const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', 12); // keeps login time similar for unknown emails
 
