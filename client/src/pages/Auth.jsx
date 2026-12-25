@@ -333,18 +333,21 @@ export default function Auth() {
             )}
           </div>
 
-          {/* Professional Contact Support Section */}
-          <div className="mt-8 border-t border-sand/80 pt-6">
-            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-mocha/70">
-              Need help? Contact support
+          {/* Minimal Professional Contact Icons */}
+          <div className="mt-7 border-t border-sand/80 pt-5">
+            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-mocha/60">
+              Connect with us
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center justify-center gap-3">
+              {/* Email Icon */}
               <a
                 href="mailto:mmc.nutrifoods@gmail.com?subject=Help%20Needed%20-%20MMC"
-                className="flex items-center justify-center gap-2 rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-xs font-semibold text-espresso shadow-sm transition hover:border-mocha/40 hover:bg-white"
+                title="Email Us"
+                aria-label="Email Us"
+                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-mocha shadow-sm transition hover:-translate-y-0.5 hover:border-espresso/40 hover:text-espresso hover:shadow"
               >
                 <svg
-                  className="h-4 w-4 text-mocha"
+                  className="h-4 w-4"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -355,23 +358,44 @@ export default function Auth() {
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
-                <span>Email</span>
               </a>
 
+              {/* WhatsApp Icon */}
               <a
                 href="https://wa.me/917871704199?text=Hi%2C%20I%20need%20help%20with%20MMC%20login"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-xs font-semibold text-espresso shadow-sm transition hover:border-emerald-500/40 hover:bg-emerald-50/60 hover:text-emerald-800"
+                title="Chat on WhatsApp"
+                aria-label="Chat on WhatsApp"
+                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-emerald-600 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-50 hover:shadow"
               >
-                <svg
-                  className="h-4 w-4 text-emerald-600"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
+                <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.4 1.29-1.93 1.37-.49.07-1.11.1-1.79-.11-.41-.13-.94-.3-1.62-.59-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z" />
                 </svg>
-                <span>WhatsApp</span>
+              </a>
+
+              {/* Instagram Icon */}
+              <a
+                href="https://www.instagram.com/mmc.mornings?fqnt=MTJpbjdqb3FuZGl5ag=="
+                target="_blank"
+                rel="noreferrer"
+                title="Follow us on Instagram"
+                aria-label="Follow us on Instagram"
+                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-400/60 hover:bg-pink-50 hover:shadow"
+              >
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
               </a>
             </div>
           </div>
