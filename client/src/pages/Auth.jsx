@@ -132,7 +132,7 @@ export default function Auth() {
 
       {/* Right Auth Form Panel */}
       <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="animate-fade-up w-full max-w-[400px]">
+        <div className="animate-fade-up w-full max-w-[390px]">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-mocha font-black text-white shadow-sm">
               M
@@ -265,13 +265,15 @@ export default function Auth() {
               </Field>
             )}
 
-            {/* Compact Scaled reCAPTCHA container */}
-            <div className="flex justify-center">
-              <div className="-my-2 origin-center scale-[0.82] overflow-hidden rounded-lg">
-                <ReCAPTCHA
-                  sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
-                  onChange={(val) => setCaptchaOk(!!val)}
-                />
+            {/* Sleek Compact reCAPTCHA Box */}
+            <div className="flex justify-center pt-1">
+              <div className="flex h-[62px] w-[242px] items-center justify-center overflow-hidden rounded-xl border border-sand/80 bg-white/80 shadow-sm">
+                <div className="scale-[0.78]">
+                  <ReCAPTCHA
+                    sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
+                    onChange={(val) => setCaptchaOk(!!val)}
+                  />
+                </div>
               </div>
             </div>
 
@@ -289,7 +291,7 @@ export default function Auth() {
             )}
 
             <button
-              className="btn btn-primary w-full py-2.5 text-sm font-semibold shadow-sm"
+              className="btn btn-primary w-full py-2.5 text-sm font-semibold shadow-sm transition hover:shadow"
               disabled={busy}
             >
               {busy
@@ -339,7 +341,6 @@ export default function Auth() {
               Connect with us
             </p>
             <div className="flex items-center justify-center gap-3">
-              {/* Email Icon */}
               <a
                 href="mailto:mmc.nutrifoods@gmail.com?subject=Help%20Needed%20-%20MMC"
                 title="Email Us"
@@ -360,7 +361,6 @@ export default function Auth() {
                 </svg>
               </a>
 
-              {/* WhatsApp Icon */}
               <a
                 href="https://wa.me/917871704199?text=Hi%2C%20I%20need%20help%20with%20MMC%20login"
                 target="_blank"
@@ -374,7 +374,6 @@ export default function Auth() {
                 </svg>
               </a>
 
-              {/* Instagram Icon */}
               <a
                 href="https://www.instagram.com/mmc.mornings?fqnt=MTJpbjdqb3FuZGl5ag=="
                 target="_blank"
