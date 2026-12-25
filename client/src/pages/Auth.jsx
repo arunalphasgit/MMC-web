@@ -76,7 +76,7 @@ export default function Auth() {
   const s = strength(f.password);
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-screen bg-[#fdf8f2] lg:grid-cols-2">
       <style>{`
         @keyframes mmcRiseUp {
           0% {
@@ -131,21 +131,22 @@ export default function Auth() {
       </div>
 
       {/* Right Auth Form Panel */}
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="animate-fade-up w-full max-w-[390px]">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-mocha font-black text-white shadow-sm">
+      <div className="flex items-center justify-center p-5 sm:p-10">
+        <div className="animate-fade-up w-full max-w-[420px] rounded-3xl border border-sand/60 bg-white/95 p-7 shadow-[0_20px_50px_rgba(92,50,24,0.08)] sm:p-9">
+          {/* Logo Header */}
+          <div className="mb-6 flex items-center gap-3">
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-mocha text-base font-black text-white shadow-sm">
               M
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-espresso">
+            <span className="text-lg font-extrabold tracking-tight text-espresso">
               MMC
             </span>
           </div>
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-espresso">
+          <h2 className="text-2xl font-extrabold tracking-tight text-espresso sm:text-3xl">
             {title}
           </h2>
-          <p className="mb-7 mt-1.5 text-sm text-mocha/90">
+          <p className="mb-6 mt-1 text-sm text-mocha/80">
             {mode === "register"
               ? "An administrator must approve your account before you can sign in."
               : mode === "forgot"
@@ -207,7 +208,7 @@ export default function Auth() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 rounded-md p-1 text-mocha/80 transition hover:bg-sand/40 hover:text-espresso"
+                    className="absolute right-3 rounded-md p-1 text-mocha/75 transition hover:bg-sand/40 hover:text-espresso"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
@@ -265,15 +266,21 @@ export default function Auth() {
               </Field>
             )}
 
-            {/* Sleek Compact reCAPTCHA Box */}
-            <div className="flex justify-center pt-1">
-              <div className="flex h-[62px] w-[242px] items-center justify-center overflow-hidden rounded-xl border border-sand/80 bg-white/80 shadow-sm">
-                <div className="scale-[0.78]">
-                  <ReCAPTCHA
-                    sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
-                    onChange={(val) => setCaptchaOk(!!val)}
-                  />
-                </div>
+            {/* Compact Scaled reCAPTCHA (Inline transform always works) */}
+            <div
+              className="flex items-center justify-center pt-1"
+              style={{ height: "62px" }}
+            >
+              <div
+                style={{
+                  transform: "scale(0.76)",
+                  transformOrigin: "center center",
+                }}
+              >
+                <ReCAPTCHA
+                  sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
+                  onChange={(val) => setCaptchaOk(!!val)}
+                />
               </div>
             </div>
 
@@ -291,7 +298,7 @@ export default function Auth() {
             )}
 
             <button
-              className="btn btn-primary w-full py-2.5 text-sm font-semibold shadow-sm transition hover:shadow"
+              className="btn btn-primary w-full py-2.5 text-sm font-semibold shadow-sm transition hover:shadow-md"
               disabled={busy}
             >
               {busy
@@ -336,8 +343,8 @@ export default function Auth() {
           </div>
 
           {/* Minimal Professional Contact Icons */}
-          <div className="mt-7 border-t border-sand/80 pt-5">
-            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-mocha/60">
+          <div className="mt-6 border-t border-sand/70 pt-5">
+            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-mocha/55">
               Connect with us
             </p>
             <div className="flex items-center justify-center gap-3">
@@ -345,7 +352,7 @@ export default function Auth() {
                 href="mailto:mmc.nutrifoods@gmail.com?subject=Help%20Needed%20-%20MMC"
                 title="Email Us"
                 aria-label="Email Us"
-                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-mocha shadow-sm transition hover:-translate-y-0.5 hover:border-espresso/40 hover:text-espresso hover:shadow"
+                className="grid h-9 w-9 place-items-center rounded-full border border-sand bg-[#fdf8f2] text-mocha transition hover:-translate-y-0.5 hover:border-espresso/40 hover:bg-white hover:text-espresso hover:shadow-sm"
               >
                 <svg
                   className="h-4 w-4"
@@ -367,7 +374,7 @@ export default function Auth() {
                 rel="noreferrer"
                 title="Chat on WhatsApp"
                 aria-label="Chat on WhatsApp"
-                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-emerald-600 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-50 hover:shadow"
+                className="grid h-9 w-9 place-items-center rounded-full border border-sand bg-[#fdf8f2] text-emerald-600 transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-50 hover:shadow-sm"
               >
                 <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.4 1.29-1.93 1.37-.49.07-1.11.1-1.79-.11-.41-.13-.94-.3-1.62-.59-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z" />
@@ -380,7 +387,7 @@ export default function Auth() {
                 rel="noreferrer"
                 title="Follow us on Instagram"
                 aria-label="Follow us on Instagram"
-                className="grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-400/60 hover:bg-pink-50 hover:shadow"
+                className="grid h-9 w-9 place-items-center rounded-full border border-sand bg-[#fdf8f2] text-pink-600 transition hover:-translate-y-0.5 hover:border-pink-400/60 hover:bg-pink-50 hover:shadow-sm"
               >
                 <svg
                   className="h-4 w-4"
