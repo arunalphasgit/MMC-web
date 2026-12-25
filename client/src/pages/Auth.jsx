@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import api, { errMsg } from '../api.js';
-import { useAuth } from '../AuthContext.jsx';
-import { Field } from '../components/ui.jsx';
-import heroBg from '../assets/hero-bg.png';
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import api, { errMsg } from "../api.js";
+import { useAuth } from "../AuthContext.jsx";
+import { Field } from "../components/ui.jsx";
+import heroBg from "../assets/hero-bg.png";
 
 const strength = (p) =>
   [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length +
@@ -12,9 +12,10 @@ const strength = (p) =>
 export default function Auth() {
   const { login } = useAuth();
   const [params] = useSearchParams();
-  const token = params.get('token');
-  const [mode, setMode] = useState(token ? 'reset' : 'login');
-  const [f, setF] = useState({ name: '', email: '', password: '' });
+  const token = params.get("token");
+  const [mode, setMode] = useState(token ? "reset" : "login");
+  const [f, setF] = useState({ name: "", email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false); // <-- Pudhusa add pannathu
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
 
@@ -22,6 +23,7 @@ export default function Auth() {
   const switchTo = (m) => {
     setMode(m);
     setMsg(null);
+    setShowPassword(false); // <-- Mode maarum pothu hide aagum
   };
 
   const submit = async (e) => {
@@ -30,19 +32,24 @@ export default function Auth() {
     setBusy(true);
     setMsg(null);
     try {
-      if (mode === 'login') await login(f.email, f.password);
-      else if (mode === 'register') {
-        const { data } = await api.post('/auth/register', f);
+      if (mode === "login") await login(f.email, f.password);
+      else if (mode === "register") {
+        const { data } = await api.post("/auth/register", f);
         setMsg({ ok: true, text: data.message });
-        setF({ name: '', email: '', password: '' });
-      } else if (mode === 'forgot') {
-        const { data } = await api.post('/auth/forgot-password', { email: f.email });
+        setF({ name: "", email: "", password: "" });
+      } else if (mode === "forgot") {
+        const { data } = await api.post("/auth/forgot-password", {
+          email: f.email,
+        });
         setMsg({ ok: true, text: data.message });
       } else {
-        const { data } = await api.post('/auth/reset-password', { token, password: f.password });
+        const { data } = await api.post("/auth/reset-password", {
+          token,
+          password: f.password,
+        });
         setMsg({ ok: true, text: data.message });
-        setMode('login');
-        window.history.replaceState({}, '', '/login');
+        setMode("login");
+        window.history.replaceState({}, "", "/login");
       }
     } catch (err) {
       setMsg({ ok: false, text: errMsg(err) });
@@ -52,10 +59,10 @@ export default function Auth() {
   };
 
   const title = {
-    login: 'Welcome back',
-    register: 'Create your account',
-    forgot: 'Reset password',
-    reset: 'Choose a new password',
+    login: "Welcome back",
+    register: "Create your account",
+    forgot: "Reset password",
+    reset: "Choose a new password",
   }[mode];
   const s = strength(f.password);
 
@@ -84,9 +91,9 @@ export default function Auth() {
         className="relative hidden overflow-hidden bg-espresso p-12 text-cream lg:flex lg:flex-col lg:justify-between"
         style={{
           backgroundImage: `linear-gradient(to bottom, rgba(45, 16, 0, 0.32) 0%, rgba(35, 12, 0, 0.18) 45%, rgba(28, 9, 0, 0.62) 100%), url(${heroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}
       >
         <div className="mmc-rise-up relative flex items-center gap-3">
@@ -103,7 +110,8 @@ export default function Auth() {
             Healthy Choices, Happier Lives.
           </h1>
           <p className="mt-3 text-sm font-semibold text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-            Nourishing mornings, mindful habits, and effortless tracking — all in one place.
+            Nourishing mornings, mindful habits, and effortless tracking — all
+            in one place.
           </p>
         </div>
 
@@ -122,16 +130,16 @@ export default function Auth() {
           </div>
           <h2 className="text-3xl font-bold">{title}</h2>
           <p className="mb-6 mt-1 text-sm text-mocha">
-            {mode === 'register'
-              ? 'An administrator must approve your account before you can sign in.'
-              : mode === 'forgot'
-              ? 'Enter your email to get a reset link.'
-              : mode === 'reset'
-              ? 'Use a strong password.'
-              : 'Sign in to continue.'}
+            {mode === "register"
+              ? "An administrator must approve your account before you can sign in."
+              : mode === "forgot"
+                ? "Enter your email to get a reset link."
+                : mode === "reset"
+                  ? "Use a strong password."
+                  : "Sign in to continue."}
           </p>
           <form onSubmit={submit} className="space-y-4" noValidate={false}>
-            {mode === 'register' && (
+            {mode === "register" && (
               <Field label="Full name">
                 <input
                   className="input"
@@ -140,11 +148,11 @@ export default function Auth() {
                   maxLength={80}
                   autoComplete="name"
                   value={f.name}
-                  onChange={set('name')}
+                  onChange={set("name")}
                 />
               </Field>
             )}
-            {mode !== 'reset' && (
+            {mode !== "reset" && (
               <Field label="Email">
                 <input
                   className="input"
@@ -152,29 +160,45 @@ export default function Auth() {
                   required
                   autoComplete="email"
                   value={f.email}
-                  onChange={set('email')}
+                  onChange={set("email")}
                 />
               </Field>
             )}
-            {mode !== 'forgot' && (
+            {mode !== "forgot" && (
               <Field
                 label="Password"
                 hint={
-                  mode !== 'login'
-                    ? '8+ characters with upper, lower, number and symbol'
+                  mode !== "login"
+                    ? "8+ characters with upper, lower, number and symbol"
                     : undefined
                 }
               >
-                <input
-                  className="input"
-                  type="password"
-                  required
-                  minLength={8}
-                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  value={f.password}
-                  onChange={set('password')}
-                />
-                {mode !== 'login' && (
+                {/* Show / Hide password section */}
+                <div className="relative flex items-center">
+                  <input
+                    className="input pr-16"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    autoComplete={
+                      mode === "login" ? "current-password" : "new-password"
+                    }
+                    value={f.password}
+                    onChange={set("password")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-3 text-xs font-semibold text-mocha hover:text-espresso"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
+
+                {mode !== "login" && (
                   <div className="mt-2 flex gap-1" aria-hidden>
                     {[1, 2, 3, 4, 5].map((i) => (
                       <span
@@ -182,11 +206,11 @@ export default function Auth() {
                         className={`h-1.5 flex-1 rounded-full transition-colors ${
                           i <= s
                             ? s < 3
-                              ? 'bg-red-500'
+                              ? "bg-red-500"
                               : s < 5
-                              ? 'bg-amber-500'
-                              : 'bg-emerald-600'
-                            : 'bg-sand'
+                                ? "bg-amber-500"
+                                : "bg-emerald-600"
+                            : "bg-sand"
                         }`}
                       />
                     ))}
@@ -198,7 +222,9 @@ export default function Auth() {
               <p
                 role="alert"
                 className={`rounded-xl p-3 text-sm ${
-                  msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'
+                  msg.ok
+                    ? "bg-emerald-50 text-emerald-800"
+                    : "bg-red-50 text-red-800"
                 }`}
               >
                 {msg.text}
@@ -206,27 +232,33 @@ export default function Auth() {
             )}
             <button className="btn btn-primary w-full py-2.5" disabled={busy}>
               {busy
-                ? 'Please wait…'
+                ? "Please wait…"
                 : {
-                    login: 'Sign in',
-                    register: 'Request access',
-                    forgot: 'Send reset link',
-                    reset: 'Update password',
+                    login: "Sign in",
+                    register: "Request access",
+                    forgot: "Send reset link",
+                    reset: "Update password",
                   }[mode]}
             </button>
           </form>
           <div className="mt-5 flex flex-wrap justify-between gap-2 text-sm text-mocha">
-            {mode === 'login' ? (
+            {mode === "login" ? (
               <>
-                <button className="underline" onClick={() => switchTo('register')}>
+                <button
+                  className="underline"
+                  onClick={() => switchTo("register")}
+                >
                   Request access
                 </button>
-                <button className="underline" onClick={() => switchTo('forgot')}>
+                <button
+                  className="underline"
+                  onClick={() => switchTo("forgot")}
+                >
                   Forgot password?
                 </button>
               </>
             ) : (
-              <button className="underline" onClick={() => switchTo('login')}>
+              <button className="underline" onClick={() => switchTo("login")}>
                 ← Back to sign in
               </button>
             )}
