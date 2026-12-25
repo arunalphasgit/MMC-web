@@ -182,8 +182,6 @@ router.post(
         .digest("hex");
       user.resetExpires = new Date(Date.now() + 30 * 60 * 1000);
       await user.save();
-      // TODO (Phase 9): send this link by email with nodemailer. Until an email service is configured,
-      // the link is printed in the SERVER console in development only.
       if (process.env.NODE_ENV !== "production")
         console.log(
           `\n[DEV] Password reset link: ${process.env.CLIENT_URL}/login?token=${token}\n`,
@@ -198,7 +196,7 @@ router.post(
       res,
       null,
       "If that email is registered and active, a reset link has been sent.",
-    ); // same answer either way
+    );
   }),
 );
 
@@ -212,4 +210,20 @@ router.post(
       .update(req.body.token)
       .digest("hex");
     const user = await User.findOne({
-      reset
+      resetTokenHash: hash,
+      resetExpires: { $gt: new Date() },
+    }).select("+resetTokenHash +resetExpires");
+    if (!user) throw new HttpError(400, "Reset link is invalid or expired");
+    user.password = req.body.password;
+    user.tokenVersion += 1;
+    user.resetTokenHash = undefined;
+    user.resetExpires = undefined;
+    user.failedLogins = 0;
+    user.lockUntil = undefined;
+    await user.save();
+    await audit(req, { action: "auth.reset_password", module: "users", user });
+    ok(res, null, "Password updated. You can log in now.");
+  }),
+);
+
+export default router;
