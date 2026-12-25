@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import ReCAPTCHA from "react-google-recaptcha"; // <-- Pudhusa add pannathu
 import api, { errMsg } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import { Field } from "../components/ui.jsx";
@@ -15,7 +16,8 @@ export default function Auth() {
   const token = params.get("token");
   const [mode, setMode] = useState(token ? "reset" : "login");
   const [f, setF] = useState({ name: "", email: "", password: "" });
-  const [showPassword, setShowPassword] = useState(false); // <-- Pudhusa add pannathu
+  const [showPassword, setShowPassword] = useState(false);
+  const [captchaOk, setCaptchaOk] = useState(false); // <-- Robot verification state
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
 
@@ -23,12 +25,20 @@ export default function Auth() {
   const switchTo = (m) => {
     setMode(m);
     setMsg(null);
-    setShowPassword(false); // <-- Mode maarum pothu hide aagum
+    setShowPassword(false);
+    setCaptchaOk(false); // <-- Mode maarum pothu reset aagum
   };
 
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
+
+    // Robot verification check
+    if (!captchaOk) {
+      setMsg({ ok: false, text: "Please verify that you are not a robot." });
+      return;
+    }
+
     setBusy(true);
     setMsg(null);
     try {
@@ -218,6 +228,15 @@ export default function Auth() {
                 )}
               </Field>
             )}
+
+            {/* Google reCAPTCHA Checkbox */}
+            <div className="flex justify-center pt-1">
+              <ReCAPTCHA
+                sitekey="UNGA_GOOGLE_SITE_KEY_INGA_PODUNGA"
+                onChange={(val) => setCaptchaOk(!!val)}
+              />
+            </div>
+
             {msg && (
               <p
                 role="alert"
@@ -241,6 +260,7 @@ export default function Auth() {
                   }[mode]}
             </button>
           </form>
+
           <div className="mt-5 flex flex-wrap justify-between gap-2 text-sm text-mocha">
             {mode === "login" ? (
               <>
@@ -262,6 +282,27 @@ export default function Auth() {
                 ← Back to sign in
               </button>
             )}
+          </div>
+
+          {/* Direct Email & WhatsApp Contact */}
+          <div className="mt-6 border-t border-sand pt-4 text-center text-xs text-mocha">
+            <p className="mb-2 font-medium">Need help? Contact us:</p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="mailto:yourmail@gmail.com?subject=Help%20Needed%20-%20MMC"
+                className="font-semibold underline hover:text-espresso"
+              >
+                📧 mmc.nutrifoods@gmail.com
+              </a>
+              <a
+                href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20with%20MMC%20login"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-emerald-700 underline hover:text-emerald-900"
+              >
+                💬 WhatsApp: +91 7871704199
+              </a>
+            </div>
           </div>
         </div>
       </div>
