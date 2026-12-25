@@ -265,9 +265,9 @@ export default function Auth() {
               </Field>
             )}
 
-            {/* Clean reCAPTCHA container */}
-            <div className="flex justify-center pt-1">
-              <div className="overflow-hidden rounded-lg">
+            {/* Compact Scaled reCAPTCHA container */}
+            <div className="flex justify-center">
+              <div className="-my-2 origin-center scale-[0.82] overflow-hidden rounded-lg">
                 <ReCAPTCHA
                   sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
                   onChange={(val) => setCaptchaOk(!!val)}
