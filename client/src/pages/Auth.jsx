@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import ReCAPTCHA from "react-google-recaptcha"; // <-- Pudhusa add pannathu
+import ReCAPTCHA from "react-google-recaptcha";
 import api, { errMsg } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import { Field } from "../components/ui.jsx";
@@ -17,7 +17,7 @@ export default function Auth() {
   const [mode, setMode] = useState(token ? "reset" : "login");
   const [f, setF] = useState({ name: "", email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
-  const [captchaOk, setCaptchaOk] = useState(false); // <-- Robot verification state
+  const [captchaOk, setCaptchaOk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
 
@@ -26,14 +26,13 @@ export default function Auth() {
     setMode(m);
     setMsg(null);
     setShowPassword(false);
-    setCaptchaOk(false); // <-- Mode maarum pothu reset aagum
+    setCaptchaOk(false);
   };
 
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
 
-    // Robot verification check
     if (!captchaOk) {
       setMsg({ ok: false, text: "Please verify that you are not a robot." });
       return;
@@ -183,7 +182,6 @@ export default function Auth() {
                     : undefined
                 }
               >
-                {/* Show / Hide password section */}
                 <div className="relative flex items-center">
                   <input
                     className="input pr-16"
@@ -229,10 +227,9 @@ export default function Auth() {
               </Field>
             )}
 
-            {/* Google reCAPTCHA Checkbox */}
             <div className="flex justify-center pt-1">
               <ReCAPTCHA
-                sitekey="UNGA_GOOGLE_SITE_KEY_INGA_PODUNGA"
+                sitekey="6LeaTFEuAAAAAGH0vzlf6D2xiJ-3uWE1ww4U2Lra"
                 onChange={(val) => setCaptchaOk(!!val)}
               />
             </div>
@@ -284,23 +281,33 @@ export default function Auth() {
             )}
           </div>
 
-          {/* Direct Email & WhatsApp Contact */}
           <div className="mt-6 border-t border-sand pt-4 text-center text-xs text-mocha">
-            <p className="mb-2 font-medium">Need help? Contact us:</p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <p className="mb-3 font-medium">Need help? Contact us:</p>
+            <div className="flex items-center justify-center gap-4">
               <a
-                href="mailto:yourmail@gmail.com?subject=Help%20Needed%20-%20MMC"
-                className="font-semibold underline hover:text-espresso"
+                href="mailto:mmc.nutrifoods@gmail.com?subject=Help%20Needed%20-%20MMC"
+                className="flex items-center gap-2 rounded-xl border border-sand bg-white px-4 py-2 font-semibold text-espresso shadow-sm transition hover:bg-cream"
               >
-                📧 mmc.nutrifoods@gmail.com
+                <svg
+                  className="h-4 w-4 text-mocha"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                <span>Email</span>
               </a>
+
               <a
-                href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20with%20MMC%20login"
+                href="https://wa.me/917871704199?text=Hi%2C%20I%20need%20help%20with%20MMC%20login"
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-emerald-700 underline hover:text-emerald-900"
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 font-semibold text-emerald-700 shadow-sm transition hover:bg-emerald-100"
               >
-                💬 WhatsApp: +91 7871704199
+                <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.4 1.29-1.93 1.37-.49.07-1.11.1-1.79-.11-.41-.13-.94-.3-1.62-.59-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z" />
+                </svg>
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
