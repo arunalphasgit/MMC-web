@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-espresso antialiased; }
+  ::selection { @apply bg-latte/50; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-sand bg-white shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mocha focus-visible:ring-offset-2 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-mocha text-white hover:bg-espresso; }
+  .btn-ghost { @apply bg-sand/60 text-espresso hover:bg-sand; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+  .input { @apply w-full rounded-xl border border-latte/60 bg-cream/50 px-3 py-2 text-sm text-espresso placeholder:text-mocha/50 focus:border-mocha focus:outline-none focus:ring-2 focus:ring-mocha/30; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-mocha; }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-mocha; }
+  .td { @apply whitespace-nowrap px-4 py-3 text-sm; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
